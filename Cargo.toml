@@ -93,3 +93,6 @@ members = [
     "examples/trace-var/trace-var",
     "tests/features",
 ]
+
+[patch.crates-io]
+proc-macro2 ={ git = "https://github.com/Noratrieb/proc-macro2.git", branch = "proc_macro_set_group_span" }

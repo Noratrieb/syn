@@ -508,7 +508,7 @@ macro_rules! define_delimiters {
                 {
                     let mut inner = TokenStream::new();
                     f(&mut inner);
-                    printing::delim(Delimiter::$delim, self.span.join(), tokens, inner);
+                    printing::delim(Delimiter::$delim, self.span.join(), self.span.open(), self.span.close(), tokens, inner);
                 }
             }
 
@@ -638,7 +638,7 @@ impl Group {
     {
         let mut inner = TokenStream::new();
         f(&mut inner);
-        printing::delim(Delimiter::None, self.span, tokens, inner);
+        printing::delim(Delimiter::None, self.span, self.span, self.span, tokens, inner);
     }
 }
 
@@ -1084,11 +1084,15 @@ pub(crate) mod printing {
     pub(crate) fn delim(
         delim: Delimiter,
         span: Span,
+        span_open: Span,
+        span_close: Span,
         tokens: &mut TokenStream,
         inner: TokenStream,
     ) {
         let mut g = Group::new(delim, inner);
         g.set_span(span);
+        g.set_span_open(span_open);
+        g.set_span_close(span_close);
         tokens.append(g);
     }
 }

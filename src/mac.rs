@@ -210,7 +210,7 @@ mod printing {
                 MacroDelimiter::Brace(brace) => (Delimiter::Brace, brace.span),
                 MacroDelimiter::Bracket(bracket) => (Delimiter::Bracket, bracket.span),
             };
-            token::printing::delim(delim, span.join(), tokens, inner);
+            token::printing::delim(delim, span.join(), span.open(), span.close(), tokens, inner);
         }
     }
 
